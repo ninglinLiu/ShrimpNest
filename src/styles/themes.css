@@ -1,0 +1,152 @@
+/* ShrimpNest Theme System - 熔炉赤核（默认） */
+:root {
+  --bg-base: #0d0d0f;
+  --bg-panel: #141418;
+  --bg-card: #1a1a20;
+  --bg-hover: #1f1f26;
+  --accent-primary: #d4541a;
+  --accent-primary-glow: rgba(212, 84, 26, 0.35);
+  --accent-secondary: #b03d10;
+  --accent-signal: #00d4ff;
+  --accent-signal-glow: rgba(0, 212, 255, 0.3);
+  --accent-gold: #c8a84b;
+  --accent-gold-glow: rgba(200, 168, 75, 0.3);
+  --text-primary: #e8e4dc;
+  --text-muted: #8a8890;
+  --text-dim: #54525a;
+  --status-ok: #3ddc84;
+  --status-warn: #ffb347;
+  --status-danger: #ff4757;
+  --status-info: #00d4ff;
+  --border-subtle: #2a2a32;
+  --border-active: rgba(212, 84, 26, 0.5);
+  --border-signal: rgba(0, 212, 255, 0.4);
+  --panel-shadow: 0 0 0 1px var(--border-subtle), 0 8px 32px rgba(0, 0, 0, 0.5);
+  --glow-orange: 0 0 12px var(--accent-primary-glow), 0 0 30px rgba(212, 84, 26, 0.1);
+  --glow-cyan: 0 0 12px var(--accent-signal-glow), 0 0 30px rgba(0, 212, 255, 0.08);
+  --glow-gold: 0 0 10px var(--accent-gold-glow);
+}
+
+/* 深海虾港 */
+[data-theme="deep-sea"] {
+  --bg-base: #060d14;
+  --bg-panel: #0a1520;
+  --bg-card: #0e1c28;
+  --accent-primary: #0088cc;
+  --accent-primary-glow: rgba(0, 136, 204, 0.35);
+  --accent-signal: #00ffcc;
+  --accent-gold: #4db8ff;
+  --border-active: rgba(0, 136, 204, 0.5);
+}
+
+/* 北境银舱 */
+[data-theme="arctic"] {
+  --bg-base: #0a0c10;
+  --bg-panel: #10131a;
+  --bg-card: #151921;
+  --accent-primary: #7b9eb8;
+  --accent-primary-glow: rgba(123, 158, 184, 0.3);
+  --accent-signal: #a8d8ff;
+  --accent-gold: #d4e8ff;
+  --border-active: rgba(123, 158, 184, 0.4);
+}
+
+/* 森屿巢穴 */
+[data-theme="forest"] {
+  --bg-base: #060d08;
+  --bg-panel: #0a1510;
+  --bg-card: #0f1c14;
+  --accent-primary: #2d8a4e;
+  --accent-primary-glow: rgba(45, 138, 78, 0.35);
+  --accent-signal: #7dffaa;
+  --accent-gold: #c8d84b;
+  --border-active: rgba(45, 138, 78, 0.5);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* HUD Border effect */
+.hud-border {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+}
+.hud-border::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 12px; height: 12px;
+  border-top: 2px solid var(--accent-primary);
+  border-left: 2px solid var(--accent-primary);
+}
+.hud-border::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 12px; height: 12px;
+  border-bottom: 2px solid var(--accent-primary);
+  border-right: 2px solid var(--accent-primary);
+}
+
+/* Glow text */
+.glow-text-orange {
+  color: var(--accent-primary);
+  text-shadow: 0 0 8px var(--accent-primary-glow);
+}
+.glow-text-cyan {
+  color: var(--accent-signal);
+  text-shadow: 0 0 8px var(--accent-signal-glow);
+}
+.glow-text-gold {
+  color: var(--accent-gold);
+  text-shadow: 0 0 8px var(--accent-gold-glow);
+}
+
+/* Panel base */
+.panel-base {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--panel-shadow);
+}
+
+/* Agent status colors */
+.status-active { color: var(--status-ok); }
+.status-idle { color: var(--text-dim); }
+.status-warning { color: var(--status-warn); }
+.status-locked { color: var(--text-dim); opacity: 0.5; }
+.status-standby { color: var(--accent-signal); }
